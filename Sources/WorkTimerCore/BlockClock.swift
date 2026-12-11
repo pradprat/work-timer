@@ -15,10 +15,11 @@ public enum BlockClock {
         return calendar.date(from: c) ?? date
     }
 
-    /// Whole seconds until the next boundary, rounded up: 1...600.
+    /// Whole seconds until the next boundary, rounded down: 599...0, so the
+    /// countdown reads 9:59 through 0:00 and each value appears once.
     public static func secondsRemaining(at date: Date, calendar: Calendar = .current) -> Int {
         let end = blockStart(for: date, calendar: calendar).addingTimeInterval(blockLength)
-        let left = Int(end.timeIntervalSince(date).rounded(.up))
-        return min(max(left, 1), Int(blockLength))
+        let left = Int(end.timeIntervalSince(date).rounded(.down))
+        return min(max(left, 0), Int(blockLength) - 1)
     }
 }

@@ -109,6 +109,8 @@ final class AppController: NSObject, NSMenuDelegate {
         } catch {
             NSLog("Work Timer: launch at login registration failed: \(error)")
         }
-        UserDefaults.standard.set(true, forKey: key)
+        if LaunchAtLogin.firstRunDone(after: SMAppService.mainApp.status) {
+            UserDefaults.standard.set(true, forKey: key)
+        }
     }
 }
