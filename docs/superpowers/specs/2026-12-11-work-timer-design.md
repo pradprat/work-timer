@@ -1,7 +1,7 @@
 # Work Timer — design
 
 Date: 2026-12-11
-Status: draft, awaiting approval
+Status: approved, implemented
 
 ## Intent
 
