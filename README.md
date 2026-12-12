@@ -53,14 +53,12 @@ The design notes are in [`docs/superpowers/specs`](docs/superpowers/specs/2026-1
 With [Homebrew](https://brew.sh):
 
 ```sh
-brew tap pradprat/work-timer https://github.com/pradprat/work-timer
-brew trust --cask pradprat/work-timer/work-timer
-brew install --cask work-timer
+brew install pradprat/tap/work-timer
 open -a WorkTimer
 ```
 
-The `brew trust` step is needed on Homebrew 7 and later, which refuses casks
-from third-party taps until you trust them.
+The cask lives in [pradprat/homebrew-tap](https://github.com/pradprat/homebrew-tap).
+Naming it in full adds the tap and trusts the cask in one step.
 
 On first launch macOS asks for notification permission, and the app turns on
 Launch at Login (toggle it in the menu).
@@ -70,8 +68,8 @@ so it opens normally. If you download the zip from the releases page by hand
 instead, macOS will block it; run
 `xattr -dr com.apple.quarantine WorkTimer.app` or build it yourself.
 
-Update with `brew upgrade --cask work-timer`. Remove with
-`brew uninstall --cask work-timer` (add `--zap` to delete its preferences too).
+Update with `brew upgrade work-timer`. Remove with
+`brew uninstall work-timer` (add `--zap` to delete its preferences too).
 
 ## Build from source
 
@@ -101,7 +99,8 @@ AppKit menu bar code is in `Sources/WorkTimer`.
    tests, builds `WorkTimer-0.2.0.zip` and publishes a
    GitHub release. The version comes from the tag.
 2. `scripts/update-cask.sh 0.2.0` writes the new version and checksum into
-   `Casks/work-timer.rb`. Commit and push it; `brew upgrade` picks it up.
+   the cask in a `homebrew-tap` checkout next to this repo and commits it.
+   Push that repo; `brew upgrade` picks it up.
 
 ## Disclaimer
 
