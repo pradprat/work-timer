@@ -5,9 +5,9 @@ much time is left in the current Upwork 10-minute block and how much keyboard
 and mouse input Upwork has recorded in it, and nudges you when a block is about
 to end with none.
 
-```
-7:42 - 18 •
-```
+| Tracking | Nudge: under 5:00 left with nothing recorded |
+|:---:|:---:|
+| <img src="docs/images/menubar-tracking.png" alt="Menu bar showing 5:12 - 0 in white" width="228"> | <img src="docs/images/menubar-nudge.png" alt="Menu bar showing 4:58 - 0 in orange" width="228"> |
 
 ## Why it exists
 
